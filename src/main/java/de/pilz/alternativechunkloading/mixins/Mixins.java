@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import com.gtnewhorizon.gtnhmixins.builders.IMixins;
 import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
+import de.pilz.alternativechunkloading.configuration.ConfigAutoUnloadChunks;
 import de.pilz.alternativechunkloading.configuration.ConfigBetterChunkloading;
 import de.pilz.alternativechunkloading.configuration.ConfigFixes;
 
@@ -13,6 +14,8 @@ public enum Mixins implements IMixins {
     VANILLA_MODIFY_FIX_STRUCTURE_GENERATION(Side.COMMON, Phase.EARLY,
         () -> ConfigBetterChunkloading.enable && ConfigBetterChunkloading.disableForPopulation,
         "minecraft.MixinChunkProviderServer", "minecraft.MixinChunk"),
+    VANILLA_IGNORE_SPAWN_CONFIG(Side.COMMON, Phase.EARLY, () -> ConfigAutoUnloadChunks.ignoreSpawnConfig,
+        "minecraft.MixinDimensionManager"),
     VANILLA_FIX_NETHER_PORTAL_GENERATION(Side.COMMON, Phase.EARLY, () -> ConfigFixes.fixVanillaNetherPortalGeneration,
         "minecraft.MixinTeleporter"),
     EREBUS_FIX_EREBUS_NULL_CHECKS(Side.COMMON, Phase.LATE, () -> ConfigFixes.fixErebusNullChecks,
